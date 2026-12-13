@@ -638,6 +638,7 @@ The following parameters are available in the `ssh::server` class:
 * [`issue_net`](#-ssh--server--issue_net)
 * [`sshd_environments_file`](#-ssh--server--sshd_environments_file)
 * [`server_package_name`](#-ssh--server--server_package_name)
+* [`privsep_dir`](#-ssh--server--privsep_dir)
 * [`export_ipaddresses`](#-ssh--server--export_ipaddresses)
 * [`export_shortname`](#-ssh--server--export_shortname)
 * [`storeconfigs_group`](#-ssh--server--storeconfigs_group)
@@ -868,6 +869,15 @@ Default value: `undef`
 Data type: `Optional[String[1]]`
 
 Name of the server package to install
+
+Default value: `undef`
+
+##### <a name="-ssh--server--privsep_dir"></a>`privsep_dir`
+
+Data type: `Optional[Stdlib::Absolutepath]`
+
+Privilege separation directory to manage, needed by sshd to validate its config
+before the service has created it (e.g. /run/sshd on Debian)
 
 Default value: `undef`
 

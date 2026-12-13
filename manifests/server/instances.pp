@@ -59,6 +59,7 @@ define ssh::server::instances (
       group        => $ssh::server::config_group,
       mode         => '0600',
       validate_cmd => $validate_cmd,
+      require      => Class['ssh::server::install'],
       notify       => Service["${title}.service"],
     }
 

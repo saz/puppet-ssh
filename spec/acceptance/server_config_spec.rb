@@ -70,6 +70,36 @@ describe 'ssh server config' do
     end
   end
 
+  # /run/sshd is only created by ssh.service on some Debian releases, so it is
+  # missing on fresh installs where the service has not started yet (#398)
+  context 'with validate_sshd_file enabled and missing privsep dir', if: fact('os.family') == 'Debian' do
+    before(:context) do
+      on(default, 'rm -rf /run/sshd')
+    end
+
+    it_behaves_like 'an idempotent resource' do
+      let(:manifest) do
+        <<~PP
+          class { 'ssh':
+            storeconfigs_enabled => false,
+            validate_sshd_file   => true,
+            server_options       => {
+              'PermitRootLogin' => 'prohibit-password',
+            },
+          }
+        PP
+      end
+    end
+
+    describe file('/run/sshd') do
+      it { is_expected.to be_directory }
+    end
+
+    describe file('/etc/ssh/sshd_config') do
+      its(:content) { is_expected.to match(%r{PermitRootLogin prohibit-password}) }
+    end
+  end
+
   context 'with multi-value options (Port list)' do
     it_behaves_like 'an idempotent resource' do
       let(:manifest) do
