@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v15.3.0](https://github.com/saz/puppet-ssh/tree/v15.3.0) (2026-12-14)
+
+[Full Changelog](https://github.com/saz/puppet-ssh/compare/v15.2.0...v15.3.0)
+
+**Implemented enhancements:**
+
+- Manage sshd privilege separation directory [\#469](https://github.com/saz/puppet-ssh/pull/469) ([bwitt](https://github.com/bwitt))
+
+**Closed issues:**
+
+- Ubuntu 24 chicken-egg problem: sshd config can not be validated due to missing /run/sshd [\#398](https://github.com/saz/puppet-ssh/issues/398)
+
 ## [v15.2.0](https://github.com/saz/puppet-ssh/tree/v15.2.0) (2026-11-18)
 
 [Full Changelog](https://github.com/saz/puppet-ssh/compare/v15.1.0...v15.2.0)
