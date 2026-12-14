@@ -79,6 +79,7 @@ describe 'ssh::server::instances' do
 
         it { is_expected.to compile.with_all_deps }
         it { is_expected.to contain_concat('/etc/ssh/sshd_config.sftp_server') }
+        it { is_expected.to contain_concat('/etc/ssh/sshd_config.sftp_server').that_requires('Class[ssh::server::install]') }
         it { is_expected.to contain_concat__fragment('sshd instance sftp_server config') }
         it { is_expected.to contain_ssh__server__match_block('ssh_deny_pw_auth,sshdnypw') }
         it { is_expected.to contain_ssh__server__match_block('*,!ssh_exempt_ldap_authkey,!sshlokey') }

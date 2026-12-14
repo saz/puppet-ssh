@@ -96,6 +96,36 @@ describe 'ssh::server', type: 'class' do
         it { is_expected.to contain_concat('/etc/ssh/sshd_config').with_validate_cmd("#{sshd_binary} -tf %") }
       end
 
+      context 'privilege separation directory' do
+        if os_facts[:os]['family'] == 'Debian'
+          it { is_expected.to contain_file('/run/sshd').with_ensure('directory').with_owner(0).with_group(0).with_mode('0755') }
+          it { is_expected.to contain_file('/run/sshd').that_requires('Package[openssh-server]') }
+          it { is_expected.to contain_file('/run/sshd').that_comes_before('Concat[/etc/ssh/sshd_config]') }
+        else
+          it { is_expected.not_to contain_file('/run/sshd') }
+        end
+      end
+
+      context 'with a custom privsep_dir' do
+        let :params do
+          {
+            privsep_dir: '/var/run/sshd',
+          }
+        end
+
+        it { is_expected.to contain_file('/var/run/sshd').with_ensure('directory') }
+      end
+
+      context 'with ensure absent', if: os_facts[:os]['family'] == 'Debian' do
+        let :params do
+          {
+            ensure: 'absent',
+          }
+        end
+
+        it { is_expected.not_to contain_file('/run/sshd') }
+      end
+
       context 'with a different sshd_binary location' do
         let :params do
           {

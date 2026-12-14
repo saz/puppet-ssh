@@ -92,6 +92,10 @@
 # @param server_package_name
 #   Name of the server package to install
 #
+# @param privsep_dir
+#   Privilege separation directory to manage, needed by sshd to validate its config
+#   before the service has created it (e.g. /run/sshd on Debian)
+#
 # @param export_ipaddresses
 #   Whether IP addresses should be added as aliases for host keys
 #
@@ -151,6 +155,7 @@ class ssh::server (
   Boolean                        $use_issue_net          = false,
   Optional[Stdlib::Absolutepath] $sshd_environments_file = undef,
   Optional[String[1]]            $server_package_name    = undef,
+  Optional[Stdlib::Absolutepath] $privsep_dir            = undef,
   # Host key management (used by ssh::hostkeys)
   Boolean                        $export_ipaddresses     = true,
   Boolean                        $export_shortname       = true,
